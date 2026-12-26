@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valve — Легендарная студия</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* === НАВИГАЦИЯ === */
+        nav {
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 18px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ff6b35;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: #ff6b35;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active { color: #ff6b35; }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after { width: 100%; }
+
+        /* === HERO === */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 50%, #1a1a1a 100%);
+            padding: 120px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #ff6b35;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ff6b35, #ffb347, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.3)); }
+            to { filter: drop-shadow(0 0 25px rgba(255, 107, 53, 0.6)); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.4rem;
+            color: #b0b0b0;
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        /* Кнопки навигации по страницам */
+        .page-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: rgba(255, 107, 53, 0.1);
+            color: #ff6b35;
+            text-decoration: none;
+            border: 2px solid #ff6b35;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .page-btn:hover {
+            background: #ff6b35;
+            color: #fff;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        .page-btn:hover::before { left: 100%; }
+
+        /* === СЕКЦИИ === */
+        section {
+            padding: 90px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #ff6b35;
+            margin: 15px auto 0;
+        }
+
+        .history {
+            background: #222;
+            border-radius: 16px;
+            padding: 50px;
+            margin: 40px auto;
+            max-width: 1000px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #ff6b35;
+        }
+
+        .history p {
+            font-size: 1.1rem;
+            color: #d0d0d0;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .history p:last-child { margin-bottom: 0; }
+
+        .history strong { color: #ff6b35; font-weight: 600; }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #2a2a2a, #1f1f1f);
+            padding: 40px 30px;
+            border-radius: 16px;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff6b35, transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #ff6b35;
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #b0b0b0;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .tf2-section {
+            background: linear-gradient(135deg, #2d1810 0%, #1a1a1a 100%);
+            padding: 90px 40px;
+            text-align: center;
+            border-top: 3px solid #ff6b35;
+            border-bottom: 3px solid #ff6b35;
+            margin: 40px 0;
+        }
+
+        .tf2-content { max-width: 800px; margin: 0 auto; }
+
+        .tf2-content p {
+            font-size: 1.2rem;
+            color: #d0d0d0;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .tf2-badge {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 35px;
+            background: #ff6b35;
+            color: #fff;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .tf2-badge:hover {
+            background: #ff8c42;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.5);
+        }
+
+        footer {
+            background: #0d0d0d;
+            padding: 30px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+        }
+
+        footer a { color: #ff6b35; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; flex-direction: column; }
+            .nav-menu { gap: 12px; justify-content: center; }
+            .hero { padding: 70px 20px; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.1rem; }
+            .section-title { font-size: 1.8rem; }
+            .history { padding: 30px 25px; margin: 20px; }
+            .page-btn { padding: 12px 22px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VALVE</div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="active">Valve</a></li>
+            <li><a href="history.html">История</a></li>
+            <li><a href="heroes.html">Герои</a></li>
+            <li><a href="esports.html">Киберспорт</a></li>
+            <li><a href="tournament.html">Турнир</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>О компании Valve</h1>
+            <p class="subtitle">Легендарная студия, подарившая миру Half-Life, Portal и Steam.</p>
+            <div class="page-buttons">
+                <a href="history.html" class="page-btn"><span>📜</span> История</a>
+                <a href="heroes.html" class="page-btn"><span>🎭</span> Герои</a>
+                <a href="esports.html" class="page-btn"><span>🏅</span> Киберспорт</a>
+                <a href="tournament.html" class="page-btn"><span>🏆</span> Турнир</a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="history">
+            <h2 class="section-title">История основания</h2>
+            <p>
+                <strong>Valve</strong> основана в <strong>1996 году</strong> бывшими сотрудниками Microsoft —
+                <strong>Гейбом Ньюэллом</strong> и <strong>Майком Харрингтоном</strong>.
+                Дебютная <strong>Half-Life (1998)</strong> перевернула представление о сюжетных шутерах.
+            </p>
+            <p>
+                Позднее студия создала <strong>Counter-Strike</strong>, <strong>Portal</strong>,
+                <strong>Left 4 Dead</strong> и платформу <strong>Steam</strong>, изменившую цифровую дистрибуцию.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Философия «игры прежде всего»</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <span class="card-icon">⚙️</span>
+                <h3>Плоская структура</h3>
+                <p>Нет начальников — команды сами выбирают проекты.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🔄</span>
+                <h3>Итерации</h3>
+                <p>Идеи проверяются игроками и переписываются годами.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🌐</span>
+                <h3>Сообщество</h3>
+                <p>Мастерская и моды — часть самой игры.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="tf2-section">
+        <div class="tf2-content">
+            <h2 class="section-title">Роль TF2 в наследии</h2>
+            <p>
+                Team Fortress 2 стала живым доказательством подхода Valve:
+                игра, которая растёт вместе с игроками вот уже почти два десятилетия.
+            </p>
+            <a href="heroes.html" class="tf2-badge">🔥 Познакомиться с героями</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made with <a href="https://uxpilot.ai" target="_blank" rel="noopener">UX Pilot</a> · uxpilot.ai</p>
+    </footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Как появилась игра — Team Fortress 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 18px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ff6b35;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: #ff6b35;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active { color: #ff6b35; }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after { width: 100%; }
+
+        .page-header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 50%, #1a1a1a 100%);
+            padding: 90px 40px 70px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #ff6b35;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .page-header h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ff6b35, #ffb347, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header .subtitle {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .timeline-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 90px 40px;
+        }
+
+        .timeline-title {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 60px;
+            text-align: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .timeline-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #ff6b35;
+            margin: 15px auto 0;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, transparent, #ff6b35, #ff6b35, transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 20px 50px;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.7s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.9s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 35px;
+            width: 22px;
+            height: 22px;
+            background: #ff6b35;
+            border: 4px solid #1a1a1a;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px #ff6b35, 0 0 20px rgba(255, 107, 53, 0.6);
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::before { right: -11px; }
+        .timeline-item:nth-child(even)::before { left: -11px; }
+
+        .timeline-card {
+            background: linear-gradient(145deg, #2a2a2a, #1f1f1f);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b35;
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.25);
+        }
+
+        .timeline-year {
+            display: inline-block;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .timeline-card h3 {
+            font-size: 1.4rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timeline-card p {
+            color: #b0b0b0;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .timeline-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .page-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 50px 40px;
+            background: #151515;
+            border-top: 2px solid #333;
+        }
+
+        .page-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 30px;
+            background: transparent;
+            color: #ff6b35;
+            text-decoration: none;
+            border: 2px solid #ff6b35;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+        }
+
+        .page-nav-btn:hover {
+            background: #ff6b35;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .page-nav-btn.primary {
+            background: #ff6b35;
+            color: #fff;
+        }
+
+        .page-nav-btn.primary:hover {
+            background: #ff8c42;
+            border-color: #ff8c42;
+        }
+
+        footer {
+            background: #0d0d0d;
+            padding: 30px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+        }
+
+        footer a { color: #ff6b35; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; flex-direction: column; }
+            .nav-menu { gap: 12px; justify-content: center; }
+            .page-header { padding: 60px 20px 50px; }
+            .page-header h1 { font-size: 2.3rem; }
+            .timeline-title { font-size: 1.8rem; }
+            .timeline-container { padding: 50px 20px; }
+            .timeline::before { left: 20px; }
+            .timeline-item,
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                width: 100%;
+                left: 0;
+                text-align: left;
+                padding: 15px 20px 15px 55px;
+            }
+            .timeline-item::before,
+            .timeline-item:nth-child(odd)::before,
+            .timeline-item:nth-child(even)::before {
+                left: 10px;
+                right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VALVE</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Valve</a></li>
+            <li><a href="history.html" class="active">История</a></li>
+            <li><a href="heroes.html">Герои</a></li>
+            <li><a href="esports.html">Киберспорт</a></li>
+            <li><a href="tournament.html">Турнир</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="page-header-content">
+            <h1>Как появилась игра</h1>
+            <p class="subtitle">От анонса 1998 года до free-to-play и эпохи комьюнити-контента.</p>
+        </div>
+    </header>
+
+    <div class="timeline-container">
+        <h2 class="timeline-title">Хронология Team Fortress 2</h2>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <span class="timeline-icon">📢</span>
+                    <span class="timeline-year">1998</span>
+                    <h3>Анонс</h3>
+                    <p>Team Fortress 2 представлена как реалистичный военный шутер с командной тактикой и уникальными классами бойцов.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <span class="timeline-icon">🎨</span>
+                    <span class="timeline-year">1999–2006</span>
+                    <h3>Долгая разработка</h3>
+                    <p>Смена концепции и стиль плакатов 60-х. Valve ищет уникальный визуальный язык, отказываясь от реализма в пользу мультяшной эстетики.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <span class="timeline-icon">📦</span>
+                    <span class="timeline-year">2007</span>
+                    <h3>The Orange Box</h3>
+                    <p>Релиз вместе с Portal и Half-Life 2: Episode Two. Легендарная коллекция, изменившая индустрию.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <span class="timeline-icon">💰</span>
+                    <span class="timeline-year">2011</span>
+                    <h3>Free-to-play</h3>
+                    <p>Бесплатный вход и расцвет экономики предметов. TF2 становится одной из первых крупных free-to-play игр на Западе.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <span class="timeline-icon">🔧</span>
+                    <span class="timeline-year">2012 — сегодня</span>
+                    <h3>Эпоха обновлений</h3>
+                    <p>Mann vs. Machine, Мастерская и контент сообщества. Игра живёт благодаря игрокам и их творчеству.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-nav">
+        <a href="index.html" class="page-nav-btn">← О компании</a>
+        <a href="heroes.html" class="page-nav-btn primary">Герои TF2 →</a>
+        <a href="esports.html" class="page-nav-btn">Киберспорт →</a>
+    </div>
+
+    <footer>
+        <p>Made with <a href="https://uxpilot.ai" target="_blank" rel="noopener">UX Pilot</a> · uxpilot.ai</p>
+    </footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Популярные герои — 9 наёмников TF2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 18px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ff6b35;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: #ff6b35;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active { color: #ff6b35; }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after { width: 100%; }
+
+        .page-header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 50%, #1a1a1a 100%);
+            padding: 90px 40px 70px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #ff6b35;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .page-header h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ff6b35, #ffb347, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header .subtitle {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Фильтр по ролям */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 40px 20px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .filter-btn {
+            padding: 10px 22px;
+            background: transparent;
+            color: #b0b0b0;
+            border: 2px solid #444;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #ff6b35;
+            color: #fff;
+            border-color: #ff6b35;
+            transform: translateY(-2px);
+        }
+
+        /* Сетка героев */
+        .heroes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .hero-card {
+            background: linear-gradient(145deg, #2a2a2a, #1f1f1f);
+            border-radius: 20px;
+            padding: 35px 30px;
+            border: 1px solid #333;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.15) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff6b35;
+            box-shadow: 0 20px 50px rgba(255, 107, 53, 0.3);
+        }
+
+        .hero-card:hover::before { opacity: 1; }
+
+        /* Цветовая полоска по роли */
+        .hero-card.attack { border-top: 4px solid #ff4444; }
+        .hero-card.defense { border-top: 4px solid #ffaa00; }
+        .hero-card.support { border-top: 4px solid #44aaff; }
+
+        .hero-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .hero-emoji {
+            font-size: 3.5rem;
+            transition: transform 0.4s ease;
+        }
+
+        .hero-card:hover .hero-emoji {
+            transform: scale(1.15) rotate(-5deg);
+        }
+
+        .hero-info { flex: 1; }
+
+        .hero-role {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .attack .hero-role { background: rgba(255, 68, 68, 0.15); color: #ff4444; }
+        .defense .hero-role { background: rgba(255, 170, 0, 0.15); color: #ffaa00; }
+        .support .hero-role { background: rgba(68, 170, 255, 0.15); color: #44aaff; }
+
+        .hero-card h3 {
+            font-size: 1.5rem;
+            color: #ffffff;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-card p {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* Цитата героя */
+        .hero-quote {
+            background: rgba(255, 107, 53, 0.08);
+            border-left: 3px solid #ff6b35;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-style: italic;
+            color: #d0d0d0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .hero-quote::before {
+            content: '❝ ';
+            color: #ff6b35;
+            font-size: 1.2rem;
+            font-style: normal;
+        }
+
+        .page-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 50px 40px;
+            background: #151515;
+            border-top: 2px solid #333;
+        }
+
+        .page-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 30px;
+            background: transparent;
+            color: #ff6b35;
+            text-decoration: none;
+            border: 2px solid #ff6b35;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+        }
+
+        .page-nav-btn:hover {
+            background: #ff6b35;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .page-nav-btn.primary {
+            background: #ff6b35;
+            color: #fff;
+        }
+
+        .page-nav-btn.primary:hover {
+            background: #ff8c42;
+            border-color: #ff8c42;
+        }
+
+        footer {
+            background: #0d0d0d;
+            padding: 30px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+        }
+
+        footer a { color: #ff6b35; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; flex-direction: column; }
+            .nav-menu { gap: 12px; justify-content: center; }
+            .page-header { padding: 60px 20px 50px; }
+            .page-header h1 { font-size: 2.3rem; }
+            .heroes-grid { padding: 20px; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VALVE</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Valve</a></li>
+            <li><a href="history.html">История</a></li>
+            <li><a href="heroes.html" class="active">Герои</a></li>
+            <li><a href="esports.html">Киберспорт</a></li>
+            <li><a href="tournament.html">Турнир</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="page-header-content">
+            <h1>Популярные герои</h1>
+            <p class="subtitle">Девять наёмников — девять характеров, ролей и любимых цитат.</p>
+        </div>
+    </header>
+
+    <!-- Фильтры по ролям -->
+    <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="attack">🔥 Атака</button>
+        <button class="filter-btn" data-filter="defense">🛡️ Оборона</button>
+        <button class="filter-btn" data-filter="support">💙 Поддержка</button>
+    </div>
+
+    <!-- Сетка героев -->
+    <div class="heroes-grid">
+
+        <!-- АТАКА -->
+        <div class="hero-card attack" data-role="attack">
+            <div class="hero-top">
+                <span class="hero-emoji">🏃</span>
+                <div class="hero-info">
+                    <span class="hero-role">Атака</span>
+                    <h3>Scout</h3>
+                </div>
+            </div>
+            <p>Быстрый и дерзкий бостонец, захватывает точки.</p>
+            <div class="hero-quote">Бонк! Я быстрее твоей мамаши!</div>
+        </div>
+
+        <div class="hero-card attack" data-role="attack">
+            <div class="hero-top">
+                <span class="hero-emoji">🚀</span>
+                <div class="hero-info">
+                    <span class="hero-role">Атака</span>
+                    <h3>Soldier</h3>
+                </div>
+            </div>
+            <p>Патриот с ракетомётом и мощным ракетджампом.</p>
+            <div class="hero-quote">Ракеты — мой язык любви!</div>
+        </div>
+
+        <div class="hero-card attack" data-role="attack">
+            <div class="hero-top">
+                <span class="hero-emoji">🔥</span>
+                <div class="hero-info">
+                    <span class="hero-role">Атака</span>
+                    <h3>Pyro</h3>
+                </div>
+            </div>
+            <p>Загадочный поджигатель в маске.</p>
+            <div class="hero-quote">Мммф мфф мммфф!</div>
+        </div>
+
+        <!-- ОБОРОНА -->
+        <div class="hero-card defense" data-role="defense">
+            <div class="hero-top">
+                <span class="hero-emoji">💣</span>
+                <div class="hero-info">
+                    <span class="hero-role">Оборона</span>
+                    <h3>Demoman</h3>
+                </div>
+            </div>
+            <p>Одноглазый шотландец, мастер взрывчатки.</p>
+            <div class="hero-quote">Бум! Шотландская наука!</div>
+        </div>
+
+        <div class="hero-card defense" data-role="defense">
+            <div class="hero-top">
+                <span class="hero-emoji">💪</span>
+                <div class="hero-info">
+                    <span class="hero-role">Оборона</span>
+                    <h3>Heavy</h3>
+                </div>
+            </div>
+            <p>Русский великан с миниганом Наташей.</p>
+            <div class="hero-quote">Я не боюсь ничего!</div>
+        </div>
+
+        <div class="hero-card defense" data-role="defense">
+            <div class="hero-top">
+                <span class="hero-emoji">🔧</span>
+                <div class="hero-info">
+                    <span class="hero-role">Оборона</span>
+                    <h3>Engineer</h3>
+                </div>
+            </div>
+            <p>Техасский гений турелей и телепортов.</p>
+            <div class="hero-quote">Ну-ка, поставлю турель.</div>
+        </div>
+
+        <!-- ПОДДЕРЖКА -->
+        <div class="hero-card support" data-role="support">
+            <div class="hero-top">
+                <span class="hero-emoji">💉</span>
+                <div class="hero-info">
+                    <span class="hero-role">Поддержка</span>
+                    <h3>Medic</h3>
+                </div>
+            </div>
+            <p>Немецкий врач с сомнительной этикой.</p>
+            <div class="hero-quote">Доктор уже в пути!</div>
+        </div>
+
+        <div class="hero-card support" data-role="support">
+            <div class="hero-top">
+                <span class="hero-emoji">🎯</span>
+                <div class="hero-info">
+                    <span class="hero-role">Поддержка</span>
+                    <h3>Sniper</h3>
+                </div>
+            </div>
+            <p>Австралийский охотник, терпение и точность.</p>
+            <div class="hero-quote">Один выстрел — один труп.</div>
+        </div>
+
+        <div class="hero-card support" data-role="support">
+            <div class="hero-top">
+                <span class="hero-emoji">🎭</span>
+                <div class="hero-info">
+                    <span class="hero-role">Поддержка</span>
+                    <h3>Spy</h3>
+                </div>
+            </div>
+            <p>Французский шпион-невидимка.</p>
+            <div class="hero-quote">Вы не видели меня, mon ami.</div>
+        </div>
+
+    </div>
+
+    <div class="page-nav">
+        <a href="history.html" class="page-nav-btn">← История</a>
+        <a href="esports.html" class="page-nav-btn primary">Киберспорт →</a>
+        <a href="tournament.html" class="page-nav-btn">Турнир →</a>
+    </div>
+
+    <footer>
+        <p>Made with <a href="https://uxpilot.ai" target="_blank" rel="noopener">UX Pilot</a> · uxpilot.ai</p>
+    </footer>
+
+    <script>
+        // Фильтрация героев по ролям
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const heroCards = document.querySelectorAll('.hero-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+
+                heroCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.role === filter) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeInUp 0.5s ease-out';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Киберспорт и итоги 2026 — TF2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 18px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ff6b35;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: #ff6b35;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active { color: #ff6b35; }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after { width: 100%; }
+
+        .page-header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 50%, #1a1a1a 100%);
+            padding: 90px 40px 70px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #ff6b35;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .page-header h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ff6b35, #ffb347, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header .subtitle {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #ff6b35;
+            margin: 15px auto 0;
+        }
+
+        /* Баннер лиг */
+        .leagues-banner {
+            background: linear-gradient(135deg, #2a1a10 0%, #1a1a1a 100%);
+            padding: 60px 40px;
+            text-align: center;
+            border-top: 3px solid #ff6b35;
+            border-bottom: 3px solid #ff6b35;
+            margin: 40px 0;
+        }
+
+        .leagues-banner h2 {
+            font-size: 2rem;
+            color: #ff6b35;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .league-logos {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            font-size: 4rem;
+            filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.4));
+        }
+
+        /* Карточки лиг */
+        .leagues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .league-card {
+            background: linear-gradient(145deg, #2a2a2a, #1f1f1f);
+            border-radius: 20px;
+            padding: 40px 30px;
+            border: 1px solid #333;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .league-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #ff6b35, transparent);
+        }
+
+        .league-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff6b35;
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.25);
+        }
+
+        .league-flag {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .league-card h3 {
+            font-size: 1.8rem;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .league-region {
+            display: inline-block;
+            padding: 4px 14px;
+            background: rgba(255, 107, 53, 0.15);
+            color: #ff6b35;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .league-card p {
+            color: #b0b0b0;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Итоги 2026 */
+        .summary-section {
+            background: #151515;
+            padding: 80px 40px;
+            border-top: 2px solid #333;
+            border-bottom: 2px solid #333;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .summary-card {
+            background: linear-gradient(145deg, #2a2a2a, #1f1f1f);
+            padding: 35px 30px;
+            border-radius: 16px;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b35;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+
+        .summary-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .summary-card h3 {
+            font-size: 1.3rem;
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .summary-card p {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Цитата-финал */
+        .finale-quote {
+            padding: 80px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #2d1810 0%, #1a1a1a 100%);
+            border-top: 3px solid #ff6b35;
+            border-bottom: 3px solid #ff6b35;
+            margin: 40px 0;
+        }
+
+        .finale-quote h2 {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .finale-quote p {
+            font-size: 1.3rem;
+            color: #d0d0d0;
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+
+        .page-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 50px 40px;
+            background: #151515;
+            border-top: 2px solid #333;
+        }
+
+        .page-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 30px;
+            background: transparent;
+            color: #ff6b35;
+            text-decoration: none;
+            border: 2px solid #ff6b35;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+        }
+
+        .page-nav-btn:hover {
+            background: #ff6b35;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .page-nav-btn.primary {
+            background: #ff6b35;
+            color: #fff;
+        }
+
+        .page-nav-btn.primary:hover {
+            background: #ff8c42;
+            border-color: #ff8c42;
+        }
+
+        footer {
+            background: #0d0d0d;
+            padding: 30px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+        }
+
+        footer a { color: #ff6b35; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; flex-direction: column; }
+            .nav-menu { gap: 12px; justify-content: center; }
+            .page-header { padding: 60px 20px 50px; }
+            .page-header h1 { font-size: 2.3rem; }
+            .section-title { font-size: 1.8rem; }
+            .finale-quote h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VALVE</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Valve</a></li>
+            <li><a href="history.html">История</a></li>
+            <li><a href="heroes.html">Герои</a></li>
+            <li><a href="esports.html" class="active">Киберспорт</a></li>
+            <li><a href="tournament.html">Турнир</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="page-header-content">
+            <h1>Киберспорт и итоги 2026</h1>
+            <p class="subtitle">Легенды сцены ETF2L и RGL — состояние игры сегодня.</p>
+        </div>
+    </header>
+
+    <!-- Баннер лиг -->
+    <div class="leagues-banner">
+        <h2>🏆 Главные лиги мира</h2>
+        <div class="league-logos">
+            <span title="ETF2L">🇪🇺</span>
+            <span title="RGL">🇺🇸</span>
+        </div>
+    </div>
+
+    <!-- Карточки лиг -->
+    <section>
+        <h2 class="section-title">Легендарные лиги</h2>
+        <div class="leagues-grid">
+            <div class="league-card">
+                <span class="league-flag">🇪🇺</span>
+                <span class="league-region">Европа</span>
+                <h3>ETF2L</h3>
+                <p>Старейшая европейская лига: Highlander, 6v6 и десятилетия соперничества легендарных составов.</p>
+            </div>
+
+            <div class="league-card">
+                <span class="league-flag">🇺🇸</span>
+                <span class="league-region">Северная Америка</span>
+                <h3>RGL</h3>
+                <p>Крупнейшая американская лига с дивизионами от Newcomer до Invite.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Итоги 2026 -->
+    <section class="summary-section">
+        <h2 class="section-title">Итоги 2026</h2>
+        <div class="summary-grid">
+            <div class="summary-card">
+                <span class="summary-icon">🎮</span>
+                <h3>Состояние игры</h3>
+                <p>Стабильное ядро активных игроков, сохраняющее интерес к соревновательным форматам.</p>
+            </div>
+            <div class="summary-card">
+                <span class="summary-icon">🌐</span>
+                <h3>Комьюнити</h3>
+                <p>Серверы, моды и Мастерская продолжают жить и развиваться благодаря энтузиастам.</p>
+            </div>
+            <div class="summary-card">
+                <span class="summary-icon">🔮</span>
+                <h3>Будущее</h3>
+                <p>Зависит от обновлений Valve и активности сообщества — игроки держат игру на плаву.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Финальная цитата -->
+    <div class="finale-quote">
+        <h2>🔥 Добро пожаловать на поле боя</h2>
+        <p>
+            TF2 — это не просто игра, а живое сообщество,
+            которое продолжает писать свою историю каждый день.
+        </p>
+    </div>
+
+    <div class="page-nav">
+        <a href="heroes.html" class="page-nav-btn">← Герои</a>
+        <a href="tournament.html" class="page-nav-btn primary">Турнир →</a>
+        <a href="index.html" class="page-nav-btn">О компании</a>
+    </div>
+
+    <footer>
+        <p>Made with <a href="https://uxpilot.ai" target="_blank" rel="noopener">UX Pilot</a> · uxpilot.ai</p>
+    </footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Последний турнир — Финал TF2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 18px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ff6b35;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: #ff6b35;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active { color: #ff6b35; }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after { width: 100%; }
+
+        .page-header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 50%, #1a1a1a 100%);
+            padding: 90px 40px 70px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #ff6b35;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .page-header h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ff6b35, #ffb347, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header .subtitle {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #ff6b35;
+            margin: 15px auto 0;
+        }
+
+        /* Финальный матч */
+        .final-banner {
+            background: linear-gradient(135deg, #2d1810 0%, #1a1a1a 100%);
+            padding: 70px 40px;
+            text-align: center;
+            border-top: 3px solid #ff6b35;
+            border-bottom: 3px solid #ff6b35;
+            margin: 40px 0;
+        }
+
+        .final-match {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .final-team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .team-badge {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .team-badge.red {
+            background: linear-gradient(135deg, #c62828, #8b0000);
+            border: 3px solid #ff4444;
+        }
+
+        .team-badge.blu {
+            background: linear-gradient(135deg, #1565c0, #0d47a1);
+            border: 3px solid #44aaff;
+        }
+
+        .team-name {
+            font-size: 1.3rem;
+            color: #fff;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .final-score {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #ff6b35;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+
+        /* Участники */
+        .participants {
+            background: #222;
+            border-radius: 16px;
+            padding: 50px;
+            margin: 40px auto;
+            max-width: 1000px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #ff6b35;
+            text-align: center;
+        }
+
+        .participants p {
+            font-size: 1.15rem;
+            color: #d0d0d0;
+            line-height: 1.8;
+        }
+
+        /* Сетка турнира */
+        .bracket {
+            margin-top: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .bracket-round {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .bracket-match {
+            background: linear-gradient(145deg, #2a2a2a, #1f1f1f);
+            padding: 20px 30px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            min-width: 260px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .bracket-match:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b35;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+
+        .bracket-match.final {
+            border: 2px solid #ffd700;
+            background: linear-gradient(145deg, #3a2f10, #1f1f1f);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .round-label {
+            display: inline-block;
+            padding: 4px 14px;
+            background: rgba(255, 107, 53, 0.15);
+            color: #ff6b35;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        .final .round-label {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+        }
+
+        .bracket-match h4 {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .bracket-score {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ff6b35;
+            letter-spacing: 2px;
+        }
+
+        .final .bracket-score {
+            color: #ffd700;
+        }
+
+        /* Победитель */
+        .winner-section {
+            background: linear-gradient(135deg, #3a2f10 0%, #1a1a1a 100%);
+            padding: 60px 40px;
+            text-align: center;
+            border-top: 3px solid #ffd700;
+            border-bottom: 3px solid #ffd700;
+            margin: 40px 0;
+        }
+
+        .winner-section h2 {
+            font-size: 2.2rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .winner-section p {
+            font-size: 1.2rem;
+            color: #d0d0d0;
+            font-style: italic;
+        }
+
+        .trophy {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Яркие моменты */
+        .highlights {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .highlight-card {
+            background: linear-gradient(145deg, #2a2a2a, #1f1f1f);
+            padding: 35px 25px;
+            border-radius: 16px;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff6b35, transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff6b35;
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.25);
+        }
+
+        .highlight-card:hover::before { opacity: 1; }
+
+        .highlight-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .highlight-card h3 {
+            font-size: 1.2rem;
+            color: #ff6b35;
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .highlight-card p {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .page-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 50px 40px;
+            background: #151515;
+            border-top: 2px solid #333;
+        }
+
+        .page-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 30px;
+            background: transparent;
+            color: #ff6b35;
+            text-decoration: none;
+            border: 2px solid #ff6b35;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+        }
+
+        .page-nav-btn:hover {
+            background: #ff6b35;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .page-nav-btn.primary {
+            background: #ff6b35;
+            color: #fff;
+        }
+
+        .page-nav-btn.primary:hover {
+            background: #ff8c42;
+            border-color: #ff8c42;
+        }
+
+        footer {
+            background: #0d0d0d;
+            padding: 30px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+        }
+
+        footer a { color: #ff6b35; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; flex-direction: column; }
+            .nav-menu { gap: 12px; justify-content: center; }
+            .page-header { padding: 60px 20px 50px; }
+            .page-header h1 { font-size: 2.3rem; }
+            .section-title { font-size: 1.8rem; }
+            .final-score { font-size: 2.5rem; }
+            .team-badge { width: 80px; height: 80px; font-size: 2rem; }
+            .participants { padding: 30px 25px; margin: 20px; }
+            .bracket-match { min-width: 220px; padding: 18px 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VALVE</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Valve</a></li>
+            <li><a href="history.html">История</a></li>
+            <li><a href="heroes.html">Герои</a></li>
+            <li><a href="esports.html">Киберспорт</a></li>
+            <li><a href="tournament.html" class="active">Турнир</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="page-header-content">
+            <h1>🏆 Последний турнир</h1>
+            <p class="subtitle">Участники, сетка, финал и яркие моменты.</p>
+        </div>
+    </header>
+
+    <!-- Финальный матч -->
+    <div class="final-banner">
+        <h2 class="section-title">Финал</h2>
+        <div class="final-match">
+            <div class="final-team">
+                <div class="team-badge red">RED</div>
+                <div class="team-name">Команда A</div>
+            </div>
+            <div class="final-score">3 : 1</div>
+            <div class="final-team">
+                <div class="team-badge blu">BLU</div>
+                <div class="team-name">Команда B</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Участники -->
+    <section>
+        <div class="participants">
+            <h2 class="section-title">Участники</h2>
+            <p>Лучшие команды Европы и Северной Америки собрались вместе, чтобы оспорить звание сильнейших на серверах TF2.</p>
+        </div>
+    </section>
+
+    <!-- Сетка турнира -->
+    <section>
+        <h2 class="section-title">Турнирная сетка</h2>
+        <div class="bracket">
+            <!-- Полуфиналы -->
+            <div class="bracket-round">
+                <div class="bracket-match">
+                    <span class="round-label">Полуфинал 1</span>
+                    <h4>RED Alpha vs BLU Omega</h4>
+                    <div class="bracket-score">2 : 0</div>
+                </div>
+                <div class="bracket-match">
+                    <span class="round-label">Полуфинал 2</span>
+                    <h4>RED Bravo vs BLU Sigma</h4>
+                    <div class="bracket-score">2 : 1</div>
+                </div>
+            </div>
+
+            <!-- Финал -->
+            <div class="bracket-round">
+                <div class="bracket-match final">
+                    <span class="round-label">🏆 Финал</span>
+                    <h4>RED Alpha vs RED Bravo</h4>
+                    <div class="bracket-score">3 : 1</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Победитель -->
+    <div class="winner-section">
+        <span class="trophy">🏆</span>
+        <h2>Победитель</h2>
+        <p>Имя чемпиона будет добавлено после завершения турнира.</p>
+    </div>
+
+    <!-- Яркие моменты -->
+    <section class="highlights">
+        <h2 class="section-title">Яркие моменты</h2>
+        <div class="highlights-grid">
+            <div class="highlight-card">
+                <span class="highlight-icon">⚡</span>
+                <h3>Камбэк</h3>
+                <p>Невероятное возвращение в третьей карте, когда команда отыграла отставание в 2 очка.</p>
+            </div>
+            <div class="highlight-card">
+                <span class="highlight-icon">💉</span>
+                <h3>Решающий уберзаряд</h3>
+                <p>Медик активировал уберзаряд в идеальный момент, перевернув ход финального раунда.</p>
+            </div>
+            <div class="highlight-card">
+                <span class="highlight-icon">⏱️</span>
+                <h3>Овертайм</h3>
+                <p>Напряжённая борьба на последней точке, растянувшаяся на несколько минут дополнительного времени.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="page-nav">
+        <a href="esports.html" class="page-nav-btn">← Киберспорт</a>
+        <a href="index.html" class="page-nav-btn primary">О компании</a>
+        <a href="heroes.html" class="page-nav-btn">Герои →</a>
+    </div>
+
+    <footer>
+        <p>Made with <a href="https://uxpilot.ai" target="_blank" rel="noopener">UX Pilot</a> · uxpilot.ai</p>
+    </footer>
+
+</body>
+</html>
