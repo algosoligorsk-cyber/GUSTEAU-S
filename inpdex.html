@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>GUSTEAU'S</title>
+<style>
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+  }
+
+  body {
+    background-color: #f3e8d2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    font-family: "Times New Roman", Times, serif;
+    color: #3b2a1a;
+  }
+
+  /* ---------- Секции-страницы ---------- */
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+  .page.active { display: block; }
+
+  /* ---------- Главная ---------- */
+  #home {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  #home.active { display: flex; }
+
+  #home h1 {
+    font-family: "Schwabacher", "Schwabacher Let", "Old English Text MT", "UnifrakturMaguntia", serif;
+    font-size: 90px;
+    letter-spacing: 6px;
+    color: #3b2a1a;
+    margin: 0 0 10px;
+    text-shadow: 2px 2px 0 rgba(59,42,26,0.15);
+  }
+
+  .subtitle {
+    font-style: italic;
+    font-size: 18px;
+    color: #6b5540;
+    margin-bottom: 50px;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    position: relative;
+    width: 260px;
+    height: 180px;
+    border: 3px solid #8b6b4a;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .btn:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  }
+
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    transition: background 0.25s;
+  }
+
+  .btn:hover::before { background: rgba(0, 0, 0, 0.3); }
+
+  .btn span {
+    position: relative;
+    z-index: 2;
+    font-size: 28px;
+    color: #fff8e7;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+  }
+
+  .btn-menu {
+    background-image: url("https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80");
+  }
+
+  .btn-history {
+    background-image: url("https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80");
+  }
+
+  .support {
+    margin-top: 60px;
+    font-size: 12px;
+    color: #8a7a66;
+  }
+
+  /* ---------- Внутренние страницы ---------- */
+  .container { max-width: 800px; margin: 0 auto; }
+
+  .page h1.page-title {
+    font-family: "Schwabacher", "Old English Text MT", serif;
+    font-size: 64px;
+    text-align: center;
+    margin: 0 0 10px;
+    letter-spacing: 4px;
+  }
+
+  .order-number {
+    text-align: center;
+    font-size: 20px;
+    font-style: italic;
+    color: #6b5540;
+    margin-bottom: 40px;
+  }
+  .order-number b { color: #8b2e0f; }
+
+  .dish {
+    border-bottom: 1px dashed #8b6b4a;
+    padding: 14px 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+  }
+  .dish i { color: #6b5540; font-size: 15px; display: block; }
+  .price { font-weight: bold; color: #8b2e0f; white-space: nowrap; }
+
+  #history p {
+    font-size: 19px;
+    line-height: 1.7;
+    text-align: justify;
+    text-indent: 40px;
+    margin: 0 0 18px;
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 26px;
+    border: 2px solid #8b6b4a;
+    color: #3b2a1a;
+    text-decoration: none;
+    font-size: 18px;
+    border-radius: 6px;
+    background: #fff8e7;
+    cursor: pointer;
+  }
+  .back:hover { background: #eaddc2; }
+
+  .center { text-align: center; }
+</style>
+</head>
+<body>
+
+  <!-- ============ ГЛАВНАЯ ============ -->
+  <section id="home" class="page active">
+    <h1>GUSTEAU'S</h1>
+    <div class="subtitle">— Paris, since 1888 —</div>
+
+    <div class="buttons">
+      <a class="btn btn-menu" onclick="show('menu')"><span>Меню</span></a>
+      <a class="btn btn-history" onclick="show('history')"><span>История</span></a>
+    </div>
+
+    <div class="support">Техподдержка: +7 (800) 555-01-88</div>
+  </section>
+
+  <!-- ============ МЕНЮ ============ -->
+  <section id="menu" class="page">
+    <div class="container">
+      <h1 class="page-title">Menu</h1>
+      <div class="order-number">Номер для заказа: <b>№ 0427</b> — назовите его официанту</div>
+
+      <div class="dish"><span>Утиное филе с вишнёвым соусом <i>Duck fillet, cherry glaze</i></span><span class="price">€28</span></div>
+      <div class="dish"><span>Луковый суп по-французски <i>French onion soup</i></span><span class="price">€12</span></div>
+      <div class="dish"><span>Рататуй по-провансальски <i>Ratatouille provençale</i></span><span class="price">€18</span></div>
+      <div class="dish"><span>Фуа-гра с инжиром <i>Foie gras with figs</i></span><span class="price">€34</span></div>
+      <div class="dish"><span>Крем-брюле с ванилью <i>Vanilla crème brûlée</i></span><span class="price">€9</span></div>
+      <div class="dish"><span>Стейк «Шатобриан» <i>Chateaubriand steak</i></span><span class="price">€42</span></div>
+      <div class="dish"><span>Суп-пюре из тыквы с трюфелем <i>Pumpkin cream soup, truffle</i></span><span class="price">€14</span></div>
+      <div class="dish"><span>Тарт Татен с яблоками <i>Apple tart Tatin</i></span><span class="price">€11</span></div>
+
+      <div class="center"><a class="back" onclick="show('home')">← На главную</a></div>
+    </div>
+  </section>
+
+  <!-- ============ ИСТОРИЯ ============ -->
+  <section id="history" class="page">
+    <div class="container">
+      <h1 class="page-title">History</h1>
+
+      <p>Ресторан «Gusteau's» открыл свои двери в Париже в далёком 1888 году. Его основатель, шеф Огюст Гюсто, начинал с маленькой кухни на набережной Сены, где готовил по заветам своей бабушки — просто, сытно и с душой.</p>
+
+      <p>Слава пришла к заведению в начале XX века: газеты того времени писали, что «у Гюсто подают лучшую утку к западу от Лиона». За столиками сидели актёры, писатели и политики, а вечернее меню расписывалось от руки и бережно хранилось в семейном архиве.</p>
+
+      <p>В годы войны ресторан на время закрывался, но уже в 1946 году вновь распахнул двери — с той же медной посудой и тем же рецептом лукового супа. Сегодня «Gusteau's» остаётся местом, где традиции французской кухни бережно передаются от поколения к поколению.</p>
+
+      <p>Каждое блюдо здесь — маленькая история. И мы рады, что вы стали её частью.</p>
+
+      <div class="center"><a class="back" onclick="show('home')">← На главную</a></div>
+    </div>
+  </section>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+
+</body>
+</html>
